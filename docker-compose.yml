@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mcp-dev:
+    build: .
+    container_name: mcp-development
+    volumes:
+      # Mount current directory for development
+      - .:/workspace
+      # Mount SSH keys for git operations (optional)
+      - ~/.ssh:/home/developer/.ssh:ro
+      # Mount git config (optional)
+      - ~/.gitconfig:/home/developer/.gitconfig:ro
+    environment:
+      # Set Python to not buffer output for better logging
+      - PYTHONUNBUFFERED=1
+      # Set Node.js to development mode
+      - NODE_ENV=development
+    working_dir: /workspace
+    # Keep container running
+    tty: true
+    stdin_open: true
+    # Use host network for better connectivity
+    network_mode: host
+    # Set user to developer for better permissions
+    user: developer
